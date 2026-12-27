@@ -331,8 +331,6 @@ class ComputeMvc:
         processed_data : numpy.ndarray
                 The processed EMG data of the trial.
         """
-        data = raw_data
-        legend = ["Raw"]
         nb_column = 4 if raw_data.shape[0] > 4 else raw_data.shape[0]
         n_p = 0
         plot_comm = "y"
@@ -355,7 +353,10 @@ class ComputeMvc:
                     )
 
                 if plot != "c":
-                    if plot == "p":
+                    if plot == "pr":
+                        data = raw_data
+                        legend = ["Raw"]
+                    elif plot == "p":
                         data = processed_data
                         legend = ["Processed"]
                     elif plot == "b":
